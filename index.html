@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+  <link rel="canonical" href="https://karen-torquato.github.io/karen-portfolio/">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portfólio de Karen De Souza Ferreira Torquato — Desenvolvedora Full Stack e Frontend, Java, Angular, Spring Boot, AWS, IA e LLMs.">
+<title>Karen De Souza Ferreira Torquato | Full Stack Developer</title>
+<style>
+:root{
+  --bg:#071018; --panel:#0d1822; --panel2:#101f2b; --text:#f2f7fb;
+  --muted:#9db0bf; --line:rgba(255,255,255,.10); --accent:#63e6be;
+  --accent2:#69b7ff; --max:1180px; --radius:24px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:
+    radial-gradient(circle at 80% 10%, rgba(99,230,190,.10), transparent 28rem),
+    radial-gradient(circle at 15% 35%, rgba(105,183,255,.08), transparent 30rem),
+    var(--bg);
+  color:var(--text); line-height:1.65;
+}
+a{color:inherit;text-decoration:none}
+.container{width:min(92%,var(--max));margin:auto}
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:10;
+  backdrop-filter:blur(18px);background:rgba(7,16,24,.72);
+  border-bottom:1px solid var(--line)
+}
+.nav-inner{height:72px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px}
+.logo{font-weight:800;letter-spacing:-.03em}
+.nav-links{display:flex;justify-content:center;gap:26px;color:var(--muted);font-size:.92rem}
+.nav-links a:hover{color:var(--text)}
+.nav-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;min-width:max-content}
+.utility-controls{display:flex;align-items:center;gap:4px;padding:4px;border:1px solid var(--line);background:rgba(255,255,255,.035);border-radius:999px}
+.lang-btn{border:1px solid transparent;background:transparent;color:var(--muted);border-radius:999px;padding:7px 9px;font-size:.72rem;font-weight:800;cursor:pointer;transition:.2s}
+.lang-btn:hover,.lang-btn.active{color:#06110e;background:var(--accent);border-color:var(--accent)}
+.theme-btn{border:1px solid transparent;background:transparent;color:var(--muted);border-radius:999px;padding:7px 11px;font-size:.75rem;font-weight:800;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.theme-btn:hover{color:var(--text);background:rgba(255,255,255,.06);border-color:var(--line)}
+.nav-cta{padding:11px 18px;font-weight:750;white-space:nowrap}
+body.light-theme{
+  --bg:#f5f8fa; --panel:#ffffff; --panel2:#eef3f6; --text:#10202b;
+  --muted:#526574; --line:rgba(16,32,43,.13); --accent:#087f63; --accent2:#1769aa;
+  background:
+    radial-gradient(circle at 80% 10%, rgba(8,127,99,.10), transparent 28rem),
+    radial-gradient(circle at 15% 35%, rgba(23,105,170,.08), transparent 30rem),
+    var(--bg);
+}
+body.light-theme nav{background:rgba(245,248,250,.78)}
+body.light-theme h1 em{-webkit-text-stroke:1px rgba(16,32,43,.45)}
+body.light-theme .hero-card,body.light-theme .tech,body.light-theme .job,body.light-theme .edu{background:rgba(255,255,255,.72)}
+body.light-theme .metric{background:rgba(16,32,43,.035)}
+body.light-theme .project{background:var(--panel)}
+body.light-theme .project-visual{background:linear-gradient(135deg,rgba(8,127,99,.10),transparent 55%),linear-gradient(45deg,rgba(23,105,170,.08),transparent 55%),#eef4f7}
+body.light-theme .mock{background:#ffffff;border-color:rgba(16,32,43,.13);box-shadow:0 25px 60px rgba(16,32,43,.12)}
+body.light-theme .mock-side,body.light-theme .mock-card{border-color:rgba(16,32,43,.10)}
+body.light-theme .mock-top i{background:#9aa8b2}
+body.light-theme .contact{background:linear-gradient(135deg,rgba(8,127,99,.08),rgba(23,105,170,.05))}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;padding:12px 18px;border-radius:999px;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);transition:.2s
+}
+.btn:hover{transform:translateY(-2px);border-color:rgba(99,230,190,.5)}
+.btn-primary{background:var(--accent);color:#06110e;border-color:var(--accent);font-weight:750}
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px}
+.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:60px;align-items:center}
+.kicker{color:var(--accent);font-weight:750;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}
+h1{font-size:clamp(3.2rem,8vw,6.8rem);line-height:.92;letter-spacing:-.075em;margin:18px 0 24px}
+h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1px rgba(242,247,251,.55)}
+.hero p{font-size:1.13rem;color:var(--muted);max-width:720px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.hero-card{
+  border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
+  border-radius:32px;padding:28px;box-shadow:0 30px 90px rgba(0,0,0,.25)
+}
+.status{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.9rem}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 18px var(--accent)}
+.hero-card h2{font-size:2.4rem;line-height:1;margin:28px 0 12px}
+.hero-card p{font-size:.95rem}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.metric{padding:17px;border:1px solid var(--line);border-radius:18px;background:rgba(0,0,0,.14)}
+.metric strong{display:block;font-size:1.45rem;color:var(--text)}
+.metric span{font-size:.75rem;color:var(--muted)}
+section{padding:100px 0}
+.section-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:42px}
+.eyebrow{color:var(--accent);font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em}
+h2.section-title{font-size:clamp(2rem,5vw,3.6rem);letter-spacing:-.055em;line-height:1}
+.section-head p{max-width:510px;color:var(--muted)}
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
+.about-copy{font-size:1.18rem;color:#d8e3eb}
+.about-copy strong{color:var(--text)}
+.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:28px}
+.tag{padding:8px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.82rem}
+.experience{display:grid;gap:16px}
+.job{
+  display:grid;grid-template-columns:240px 1fr;gap:40px;padding:30px;
+  border:1px solid var(--line);border-radius:var(--radius);background:rgba(255,255,255,.025)
+}
+.job-meta{color:var(--muted);font-size:.9rem}
+.job-meta strong{display:block;color:var(--text);font-size:1.05rem;margin-bottom:5px}
+.job h3{font-size:1.35rem;margin-bottom:8px}
+.job ul{margin:15px 0 0 20px;color:var(--muted)}
+.job li{margin:8px 0}
+.highlight{color:var(--accent);font-weight:750}
+.tech-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tech{
+  min-height:100px;padding:22px;border:1px solid var(--line);border-radius:20px;
+  background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.015))
+}
+.tech small{display:block;color:var(--muted);margin-bottom:8px}
+.tech strong{font-size:1.05rem}
+.project{
+  display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border:1px solid var(--line);
+  border-radius:30px;background:var(--panel);margin-bottom:20px
+}
+.project-visual{
+  min-height:390px;display:flex;align-items:center;justify-content:center;padding:35px;
+  background:
+    linear-gradient(135deg,rgba(99,230,190,.12),transparent 55%),
+    linear-gradient(45deg,rgba(105,183,255,.10),transparent 55%),#09151f
+}
+.mock{
+  width:100%;max-width:470px;border:1px solid rgba(255,255,255,.12);border-radius:20px;
+  background:#0c1720;padding:16px;box-shadow:0 25px 60px rgba(0,0,0,.35)
+}
+.mock-top{display:flex;gap:6px;margin-bottom:16px}
+.mock-top i{width:7px;height:7px;border-radius:50%;background:#6b7b88}
+.mock-main{display:grid;grid-template-columns:80px 1fr;gap:10px}
+.mock-side,.mock-card{border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px}
+.mock-side{height:220px}.mock-card{height:92px;margin-bottom:10px}
+.project-content{padding:42px}
+.project-content h3{font-size:2rem;letter-spacing:-.04em;margin:10px 0}
+.project-content p{color:var(--muted)}
+.project-list{margin:22px 0 0 18px;color:var(--muted)}
+.education{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.edu{padding:26px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.025)}
+.edu .date{color:var(--accent);font-size:.78rem;font-weight:750}
+.edu h3{margin:12px 0 5px}.edu p{color:var(--muted);font-size:.9rem}
+.contact{
+  text-align:center;padding:90px 30px;border:1px solid var(--line);border-radius:34px;
+  background:linear-gradient(135deg,rgba(99,230,190,.08),rgba(105,183,255,.05))
+}
+.contact h2{font-size:clamp(2.3rem,6vw,5rem);letter-spacing:-.06em;line-height:1;margin-bottom:18px}
+.contact p{color:var(--muted);max-width:600px;margin:0 auto}
+.contact-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+footer{padding:35px 0 50px;color:var(--muted);font-size:.82rem;display:flex;justify-content:space-between;gap:20px}
+.reveal{opacity:0;transform:translateY(22px);transition:.7s ease}.reveal.visible{opacity:1;transform:none}
+@media(max-width:900px){
+  .hero-grid,.about,.project{grid-template-columns:1fr}
+  .tech-grid{grid-template-columns:repeat(2,1fr)}
+  .education{grid-template-columns:1fr}
+  .job{grid-template-columns:1fr;gap:18px}
+  .project-visual{min-height:300px}
+  .nav-links{gap:14px;font-size:.82rem}
+  .nav-inner{gap:14px}
+  .nav-actions{gap:8px}
+  .nav-cta{padding:10px 14px}
+  .theme-btn{padding:7px 9px}
+}
+@media(max-width:640px){
+  .nav-links{display:none}
+  .nav-inner{grid-template-columns:auto 1fr;gap:10px}
+  .nav-actions{justify-self:end;gap:6px}
+  .nav-cta{padding:9px 12px;font-size:.76rem}
+  .utility-controls{gap:2px;padding:3px}
+  .lang-btn{padding:6px 7px;font-size:.68rem}
+  .theme-btn{padding:6px 8px}
+  .theme-btn span:last-child{display:none}
+  .hero{padding-top:100px}
+  h1{font-size:3.5rem}
+  section{padding:72px 0}
+  .section-head{display:block}.section-head p{margin-top:15px}
+  .tech-grid{grid-template-columns:1fr 1fr}
+  .project-content{padding:28px}
+  footer{display:block}.footer-right{margin-top:10px}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="container nav-inner">
+    <a class="logo" href="#top">Karen<span>.</span></a>
+    <div class="nav-links">
+      <a href="#sobre" data-i18n="nav_about">Sobre</a><a href="#ia" data-i18n="nav_ai">IA & LLMs</a><a href="#experiencia" data-i18n="nav_exp">Experiência</a><a href="#stack" data-i18n="nav_skills">Skills</a>
+      <a href="#projetos" data-i18n="nav_projects">Projetos</a><a href="#contato" data-i18n="nav_contact">Contato</a>
+    </div>
+    <div class="nav-actions">
+      <a class="btn btn-primary nav-cta" href="mailto:karen.torquato1@hotmail.com" data-i18n="nav_cta">Vamos conversar →</a>
+      <div class="utility-controls" aria-label="Language and theme controls">
+        <button class="lang-btn active" data-lang="pt" type="button">PT</button>
+        <button class="lang-btn" data-lang="en" type="button">EN</button>
+        <button class="lang-btn" data-lang="es" type="button">ES</button>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Modo escuro">
+          <span id="theme-icon" aria-hidden="true">☾</span>
+          <span data-i18n="theme_dark">Modo escuro</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="reveal">
+      <div class="kicker" data-i18n="hero_kicker">Full Stack Developer · Frontend · Java · Angular · IA</div>
+      <h1 data-i18n="hero_title">Construo software com <em>tecnologia</em>.</h1>
+      <p data-i18n="hero_text">
+        Sou Karen De Souza Ferreira Torquato, desenvolvedora Full Stack com foco em
+        Java, Spring Boot, Angular e TypeScript. Atuo na construção, evolução e modernização
+        de aplicações, APIs e integrações, utilizando Cloud, IA generativa e LLMs no dia a dia.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#projetos" data-i18n="hero_projects">Ver projetos ↓</a>
+        <a class="btn" href="https://github.com/Karen-Torquato" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="btn" href="https://www.linkedin.com/in/karen-de-souza-ferreira-torquato/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </div>
+    </div>
+    <aside class="hero-card reveal">
+      <div class="status"><span class="dot"></span> <span data-i18n="location">São Paulo, SP · Brasil</span></div>
+      <h2 data-i18n="hero_card_title">Full Stack + IA</h2>
+      <p data-i18n="hero_card_text">Desenvolvimento de aplicações, APIs e integrações, com Cloud e Inteligência Artificial aplicadas à Engenharia de Software.</p>
+      <div class="metrics">
+        <div class="metric"><strong>300+</strong><span data-i18n="metric_tests">cenários de testes</span></div>
+        <div class="metric"><strong>2–3 dias → 2h</strong><span data-i18n="metric_regression">ciclo regressivo</span></div>
+        <div class="metric"><strong>30/mês</strong><span data-i18n="metric_components">componentes modernizados</span></div>
+        <div class="metric"><strong>2019</strong><span data-i18n="metric_start">início na tecnologia</span></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="sobre">
+<div class="container">
+  <div class="section-head reveal">
+    <div><div class="eyebrow" data-i18n="about_eyebrow">01 · Sobre mim</div><h2 class="section-title" data-i18n="about_title">Código, qualidade<br>e evolução.</h2></div>
+    <p data-i18n="about_intro">Minha trajetória combina QA, automação e desenvolvimento para olhar o software de ponta a ponta.</p>
+  </div>
+  <div class="about reveal">
+    <div class="about-copy" data-i18n="about_copy">
+      <strong>Desde 2019</strong>, atuo em tecnologia e, atualmente, meu foco profissional
+      está no desenvolvimento Full Stack, com Java, Spring Boot, Angular e TypeScript,
+      construindo e evoluindo aplicações de ponta a ponta.
+    </div>
+    <div>
+      <p style="color:var(--muted)" data-i18n="about_detail">
+        Trabalho com interfaces, serviços, regras de negócio, APIs, integrações e bancos de dados.
+        Tenho experiência no desenvolvimento e manutenção de sistemas internos para funcionários
+        de bancos, tanto em áreas administrativas quanto em aplicações utilizadas nas agências
+        para atendimento a clientes e comercialização de produtos bancários.
+        Também utilizo IA generativa, LLMs e engenharia de prompts para acelerar desenvolvimento,
+        análise, refatoração, modernização, documentação e criação de soluções inteligentes.
+      </p>
+      <div class="tags">
+        <span class="tag" data-i18n="tag_fullstack">Full Stack</span><span class="tag" data-i18n="tag_frontend">Frontend</span><span class="tag">Java</span>
+        <span class="tag">Spring Boot</span><span class="tag">Angular</span><span class="tag">TypeScript</span>
+        <span class="tag">APIs REST</span><span class="tag">Cloud AWS</span><span class="tag">IA & LLMs</span>
+        <span class="tag" data-i18n="tag_qa">QA Automation</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="dominio">
+<div class="container">
+  <div class="section-head reveal">
+    <div><div class="eyebrow" data-i18n="domain_eyebrow">Experiência de domínio</div><h2 class="section-title" data-i18n="domain_title">Tecnologia aplicada<br>ao setor bancário.</h2></div>
+    <p data-i18n="domain_intro">Experiência em sistemas que apoiam tanto a operação interna quanto o atendimento e a venda de produtos nas agências.</p>
+  </div>
+  <div class="about reveal">
+    <div class="about-copy" data-i18n="domain_copy">
+      <strong>Do backoffice à agência</strong>, atuei no desenvolvimento e manutenção de sistemas
+      internos utilizados por funcionários de bancos, incluindo soluções para áreas administrativas
+      e sistemas utilizados nas agências no atendimento aos clientes e na comercialização de produtos bancários.
+    </div>
+    <div>
+      <div class="tags">
+        <span class="tag" data-i18n="tag_internal">Sistemas internos</span>
+        <span class="tag" data-i18n="tag_banking_ops">Operações bancárias</span>
+        <span class="tag" data-i18n="tag_admin">Áreas administrativas</span>
+        <span class="tag" data-i18n="tag_branch">Atendimento em agência</span>
+        <span class="tag" data-i18n="tag_products">Produtos bancários</span>
+        <span class="tag" data-i18n="tag_corporate">Sistemas corporativos</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="ia">
+<div class="container">
+  <div class="section-head reveal">
+    <div><div class="eyebrow" data-i18n="ai_eyebrow">Experiência em IA</div><h2 class="section-title" data-i18n="ai_title">IA e LLMs<br>no dia a dia.</h2></div>
+    <p data-i18n="ai_intro">Uso Inteligência Artificial como parte prática da Engenharia de Software — da produtividade no desenvolvimento à construção de soluções com LLMs.</p>
+  </div>
+  <div class="about reveal">
+    <div class="about-copy" data-i18n="ai_copy">
+      <strong>IA como ferramenta de engenharia.</strong> Utilizo ferramentas como
+      <strong>GitHub Copilot, Devin e Claude</strong> para apoiar atividades do dia a dia,
+      incluindo análise, desenvolvimento, refatoração, correção e modernização de código,
+      documentação e criação de testes.
+    </div>
+    <div>
+      <p style="color:var(--muted)" data-i18n="ai_detail">
+        Também atuo em projetos hospedados na <strong style="color:var(--text)">AWS</strong>
+        e em iniciativas envolvendo <strong style="color:var(--text)">LLMs (Large Language Models)</strong>,
+        incluindo a construção de soluções de chat com IA. A experiência combina desenvolvimento
+        de software, integração de serviços e aplicação prática de modelos de linguagem para
+        criar soluções inteligentes.
+      </p>
+      <div class="tags">
+        <span class="tag">GitHub Copilot</span>
+        <span class="tag">Devin</span>
+        <span class="tag">Claude</span>
+        <span class="tag" data-i18n="tag_llms">LLMs</span>
+        <span class="tag" data-i18n="tag_ai_chat">AI Chat</span>
+        <span class="tag" data-i18n="tag_aws">AWS</span>
+        <span class="tag" data-i18n="tag_prompt">Prompt Engineering</span>
+        <span class="tag" data-i18n="tag_ai_dev">AI-Assisted Development</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="experiencia">
+<div class="container">
+  <div class="section-head reveal">
+    <div><div class="eyebrow" data-i18n="exp_eyebrow">02 · Experiência</div><h2 class="section-title" data-i18n="exp_title">Minha trajetória<br>como desenvolvedora.</h2></div>
+    <p data-i18n="exp_intro">Experiência em desenvolvimento Full Stack, modernização de sistemas, APIs, integrações, Cloud e IA, com QA como diferencial técnico.</p>
+  </div>
+  <div class="experience">
+    <article class="job reveal">
+      <div class="job-meta"><strong>F1RST Digital Services</strong>Jan/2023 — Atual</div>
+      <div>
+        <h3 data-i18n="job1_title">IT Developer</h3>
+        <ul>
+          <li data-i18n="job1_li1">Atuação em Engenharia de Software com foco em desenvolvimento Full Stack, modernização de sistemas, integrações e IA aplicada.</li>
+          <li data-i18n="job1_li2">Criação e evolução de <span class="highlight">mais de 300 cenários de testes</span>, reduzindo o ciclo regressivo de 2–3 dias para aproximadamente <span class="highlight">2 horas</span>.</li>
+          <li data-i18n="job1_li3">Modernização e sustentação de aplicações, com atualização de aproximadamente <span class="highlight">30 componentes por mês</span>.</li>
+          <li data-i18n="job1_li4">Desenvolvimento de componentes, funcionalidades, interfaces, APIs e integrações entre Frontend, Backend e bancos de dados.</li>
+          <li data-i18n="job1_li5">Uso de Java, Spring Boot, Angular, TypeScript, JavaScript, REST APIs, SQL, PostgreSQL, Selenium, Cucumber, Appium, Git, Jenkins, GitHub Actions, CI/CD, AWS e Azure.</li>
+        </ul>
+      </div>
+    </article>
+    <article class="job reveal">
+      <div class="job-meta"><strong>BRQ Digital Solutions</strong>Nov/2020 — Jan/2023</div>
+      <div>
+        <h3 data-i18n="job2_title">Analista de Sistemas / QA Pleno</h3>
+        <ul>
+          <li data-i18n="job2_li1">QA e automação para aplicações Web e Mobile.</li>
+          <li data-i18n="job2_li2">Automação com Java, Selenium e Cucumber e automação Mobile com Appium.</li>
+          <li data-i18n="job2_li3">Testes funcionais, regressivos, BDD e TDD, além de investigação de defeitos com times de desenvolvimento e negócio.</li>
+        </ul>
+      </div>
+    </article>
+    <article class="job reveal">
+      <div class="job-meta"><strong>BRQ Digital Solutions</strong>Nov/2019 — Nov/2020</div>
+      <div>
+        <h3 data-i18n="job3_title">Analista de Sistemas / QA Junior</h3>
+        <ul>
+          <li data-i18n="job3_li1">Testes manuais, planejamento de cenários, validação de requisitos, aceitação e homologação.</li>
+          <li data-i18n="job3_li2">Organização de evidências e resultados, apoiando a rastreabilidade das entregas.</li>
+        </ul>
+      </div>
+    </article>
+    <article class="job reveal">
+      <div class="job-meta"><strong>Keeggo</strong>Ago/2019 — Nov/2019</div>
+      <div>
+        <h3 data-i18n="job4_title">Trainee</h3>
+        <ul>
+          <li data-i18n="job4_li1">Qualidade de software para sistemas bancários voltados a canais de autoatendimento.</li>
+          <li data-i18n="job4_li2">Testes funcionais e cenários baseados em requisitos, com acompanhamento pelo HP ALM.</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</div>
+</section>
+
+<section id="stack">
+<div class="container">
+  <div class="section-head reveal">
+    <div><div class="eyebrow" data-i18n="skills_eyebrow">03 · Skills</div><h2 class="section-title" data-i18n="skills_title">Tecnologias que<br>domino e utilizo.</h2></div>
+    <p data-i18n="skills_intro">Uma stack focada em desenvolvimento Frontend e Full Stack, integração, entrega contínua e construção de aplicações modernas.</p>
+  </div>
+  <div class="tech-grid reveal">
+    <div class="tech"><small data-i18n="tech_frontend">Frontend</small><strong>Angular · TypeScript · JavaScript</strong></div>
+    <div class="tech"><small data-i18n="tech_frontend">Frontend</small><strong>React.js · Bootstrap · Tailwind CSS</strong></div>
+    <div class="tech"><small data-i18n="tech_web">Web</small><strong>HTML · CSS</strong></div>
+    <div class="tech"><small data-i18n="tech_backend">Backend</small><strong>Java · Spring Boot</strong></div>
+    <div class="tech"><small data-i18n="tech_db">Databases</small><strong>PostgreSQL · MySQL</strong></div>
+    <div class="tech"><small data-i18n="tech_cicd">CI/CD</small><strong>GitHub Actions · Jenkins · CI/CD</strong></div>
+    <div class="tech"><small data-i18n="tech_version">Version Control</small><strong>GitHub · Git</strong></div>
+    <div class="tech"><small data-i18n="tech_test">Test Automation</small><strong>Playwright · Selenium · Cucumber</strong></div>
+  </div>
+</div>
+</section>
+
+<section id="projetos">
+<div class="container">
+  <div class="section-head reveal">
+    <div><div class="eyebrow" data-i18n="project_eyebrow">04 · Projeto em destaque</div><h2 class="section-title" data-i18n="project_title">Construindo soluções<br>de ponta a ponta.</h2></div>
+    <p data-i18n="project_intro">Um projeto que representa bem minha atuação como desenvolvedora Full Stack, conectando Frontend, Backend, dados e regras de negócio.</p>
+  </div>
+  <article class="project reveal">
+    <div class="project-visual">
+      <div class="mock">
+        <div class="mock-top"><i></i><i></i><i></i></div>
+        <div class="mock-main">
+          <div class="mock-side"></div>
+          <div><div class="mock-card"></div><div class="mock-card"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="project-content">
+      <div class="eyebrow" data-i18n="project_label">Sistema de gestão · Full Stack</div>
+      <h3 data-i18n="project_name">Gestão de kits e rotas de exames</h3>
+      <p data-i18n="project_desc">
+        Sistema para uma clínica gerenciar produtos e kits de exames, pacientes, estoque,
+        acompanhamento de etapas e distribuição.
+      </p>
+      <ul class="project-list">
+        <li data-i18n="project_li1">Frontend em Angular</li>
+        <li data-i18n="project_li2">Backend em Java + Spring Boot</li>
+        <li data-i18n="project_li3">Banco de dados PostgreSQL</li>
+        <li data-i18n="project_li4">Dashboard com acompanhamento dos produtos por etapa</li>
+        <li data-i18n="project_li5">Controle de estoque e alertas de estoque mínimo</li>
+        <li data-i18n="project_li6">Cadastro e edição de pacientes e produtos</li>
+        <li data-i18n="project_li7">Integração entre camadas e preocupação com LGPD</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Angular</span><span class="tag">Spring Boot</span>
+        <span class="tag">Java</span><span class="tag">PostgreSQL</span><span class="tag">REST</span>
+      </div>
+    </div>
+  </article>
+</div>
+</section>
+
+<section id="formacao">
+<div class="container">
+  <div class="section-head reveal">
+    <div><div class="eyebrow" data-i18n="edu_eyebrow">05 · Formação</div><h2 class="section-title" data-i18n="edu_title">Base acadêmica.</h2></div>
+  </div>
+  <div class="education reveal">
+    <div class="edu"><div class="date">2025 — 2026</div><h3>Digital College Brasil</h3><p data-i18n="edu1_desc">Formação registrada no currículo</p></div>
+    <div class="edu"><div class="date">2023 — 2024</div><h3 data-i18n="edu2_title">MBA em Engenharia de Software</h3><p data-i18n="edu2_desc">Universidade Tecnológica Federal do Paraná</p></div>
+    <div class="edu"><div class="date">2019 — 2022</div><h3 data-i18n="edu3_title">Bacharelado em Tecnologia da Informação / Sistemas da Informação</h3><p data-i18n="edu3_desc">Universidade Anhembi Morumbi</p></div>
+    <div class="edu"><div class="date">Em preparação · Jan/2027</div><h3 data-i18n="edu4_title">Certificação AWS</h3><p data-i18n="edu4_desc">Preparação em andamento para realização da certificação em janeiro de 2027.</p></div>
+  </div>
+</div>
+</section>
+
+<section id="contato">
+<div class="container">
+  <div class="contact reveal">
+    <div class="eyebrow" data-i18n="contact_eyebrow">06 · Contato</div>
+    <h2 data-i18n="contact_title">Vamos construir<br>algo melhor?</h2>
+    <p data-i18n="contact_text">Estou aberta a oportunidades em Desenvolvimento Full Stack, Frontend, Backend Java e projetos que envolvam Cloud, IA e LLMs. Minha experiência em QA Automation entra como diferencial para construir software mais confiável.</p>
+    <div class="contact-links">
+      <a class="btn btn-primary" href="mailto:karen.torquato1@hotmail.com" data-i18n="email_btn">✉ Enviar e-mail</a>
+      <a class="btn" href="https://wa.me/5511979555147?text=Ol%C3%A1%2C%20Karen!%20Encontrei%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer">☏ WhatsApp</a>
+      <a class="btn" href="https://github.com/Karen-Torquato" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a class="btn" href="https://www.linkedin.com/in/karen-de-souza-ferreira-torquato/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    </div>
+    <p style="margin-top:22px;font-size:.9rem">
+      <a href="mailto:karen.torquato1@hotmail.com">karen.torquato1@hotmail.com</a>
+      <span aria-hidden="true"> · </span>
+      <a href="https://wa.me/5511979555147" target="_blank" rel="noopener noreferrer">+55 (11) 97955-5147</a>
+    </p>
+  </div>
+</div>
+</section>
+</main>
+
+<footer class="container">
+  <div data-i18n="footer_copy">© 2026 Karen Torquato</div>
+  <div class="footer-right" data-i18n="footer_stack">Full Stack · Frontend · Java · Angular · IA & LLMs</div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+<script>
+const translations = {
+  pt: {
+    nav_about:'Sobre', nav_ai:'IA & LLMs', nav_exp:'Experiência', nav_skills:'Skills', nav_projects:'Projetos', nav_contact:'Contato', nav_cta:'Vamos conversar →', theme_dark:'Modo escuro', theme_light:'Modo claro',
+    hero_kicker:'Full Stack Developer · Frontend · Java · Angular · IA', hero_title:'Construo software com <em>tecnologia</em>.',
+    hero_text:'Sou Karen De Souza Ferreira Torquato, desenvolvedora Full Stack com foco em Java, Spring Boot, Angular e TypeScript. Atuo na construção, evolução e modernização de aplicações, APIs e integrações, utilizando Cloud, IA generativa e LLMs no dia a dia.', hero_projects:'Ver projetos ↓',
+    location:'São Paulo, SP · Brasil', hero_card_title:'Full Stack + IA', hero_card_text:'Desenvolvimento de aplicações, APIs e integrações, com Cloud e Inteligência Artificial aplicadas à Engenharia de Software.',
+    metric_tests:'cenários de testes', metric_regression:'ciclo regressivo', metric_components:'componentes modernizados', metric_start:'início na tecnologia',
+    about_eyebrow:'01 · Sobre mim', about_title:'Código, qualidade<br>e evolução.', about_intro:'Minha trajetória combina QA, automação e desenvolvimento para olhar o software de ponta a ponta.',
+    about_copy:'<strong>Desde 2019</strong>, atuo em tecnologia e, atualmente, meu foco profissional está no desenvolvimento Full Stack, com Java, Spring Boot, Angular e TypeScript, construindo e evoluindo aplicações de ponta a ponta.',
+    about_detail:'Trabalho com interfaces, serviços, regras de negócio, APIs, integrações e bancos de dados. Tenho experiência no desenvolvimento e manutenção de sistemas internos para funcionários de bancos, tanto em áreas administrativas quanto em aplicações utilizadas nas agências para atendimento a clientes e comercialização de produtos bancários. Também utilizo IA generativa, LLMs e engenharia de prompts para acelerar desenvolvimento, análise, refatoração, modernização, documentação e criação de soluções inteligentes.',
+    domain_eyebrow:'Experiência de domínio', domain_title:'Tecnologia aplicada<br>ao setor bancário.', domain_intro:'Experiência em sistemas que apoiam tanto a operação interna quanto o atendimento e a venda de produtos nas agências.',
+    domain_copy:'<strong>Do backoffice à agência</strong>, atuei no desenvolvimento e manutenção de sistemas internos utilizados por funcionários de bancos, incluindo soluções para áreas administrativas e sistemas utilizados nas agências no atendimento aos clientes e na comercialização de produtos bancários.',
+    ai_eyebrow:'Experiência em IA', ai_title:'IA e LLMs<br>no dia a dia.', ai_intro:'Uso Inteligência Artificial como parte prática da Engenharia de Software — da produtividade no desenvolvimento à construção de soluções com LLMs.',
+    ai_copy:'<strong>IA como ferramenta de engenharia.</strong> Utilizo ferramentas como <strong>GitHub Copilot, Devin e Claude</strong> para apoiar atividades do dia a dia, incluindo análise, desenvolvimento, refatoração, correção e modernização de código, documentação e criação de testes.',
+    ai_detail:'Também atuo em projetos hospedados na <strong style="color:var(--text)">AWS</strong> e em iniciativas envolvendo <strong style="color:var(--text)">LLMs (Large Language Models)</strong>, incluindo a construção de soluções de chat com IA. A experiência combina desenvolvimento de software, integração de serviços e aplicação prática de modelos de linguagem para criar soluções inteligentes.',
+    exp_eyebrow:'02 · Experiência', exp_title:'Minha trajetória<br>como desenvolvedora.', exp_intro:'Experiência em desenvolvimento Full Stack, modernização de sistemas, APIs, integrações, Cloud e IA, com QA como diferencial técnico.',
+    job1_title:'IT Developer', job1_li1:'Atuação em Engenharia de Software com foco em desenvolvimento Full Stack, modernização de sistemas, integrações e IA aplicada.', job1_li2:'Criação e evolução de <span class="highlight">mais de 300 cenários de testes</span>, reduzindo o ciclo regressivo de 2–3 dias para aproximadamente <span class="highlight">2 horas</span>.', job1_li3:'Modernização e sustentação de aplicações, com atualização de aproximadamente <span class="highlight">30 componentes por mês</span>.', job1_li4:'Desenvolvimento de componentes, funcionalidades, interfaces, APIs e integrações entre Frontend, Backend e bancos de dados.', job1_li5:'Uso de Java, Spring Boot, Angular, TypeScript, JavaScript, REST APIs, SQL, PostgreSQL, Selenium, Cucumber, Appium, Git, Jenkins, GitHub Actions, CI/CD, AWS e Azure.',
+    job2_title:'Analista de Sistemas / QA Pleno', job2_li1:'QA e automação para aplicações Web e Mobile.', job2_li2:'Automação com Java, Selenium e Cucumber e automação Mobile com Appium.', job2_li3:'Testes funcionais, regressivos, BDD e TDD, além de investigação de defeitos com times de desenvolvimento e negócio.',
+    job3_title:'Analista de Sistemas / QA Junior', job3_li1:'Testes manuais, planejamento de cenários, validação de requisitos, aceitação e homologação.', job3_li2:'Organização de evidências e resultados, apoiando a rastreabilidade das entregas.',
+    job4_title:'Trainee', job4_li1:'Qualidade de software para sistemas bancários voltados a canais de autoatendimento.', job4_li2:'Testes funcionais e cenários baseados em requisitos, com acompanhamento pelo HP ALM.',
+    skills_eyebrow:'03 · Skills', skills_title:'Tecnologias que<br>domino e utilizo.', skills_intro:'Uma stack focada em desenvolvimento Frontend e Full Stack, integração, entrega contínua e construção de aplicações modernas.',
+    tech_frontend:'Frontend', tech_web:'Web', tech_backend:'Backend', tech_db:'Databases', tech_cicd:'CI/CD', tech_version:'Version Control', tech_test:'Test Automation',
+    project_eyebrow:'04 · Projeto em destaque', project_title:'Construindo soluções<br>de ponta a ponta.', project_intro:'Um projeto que representa bem minha atuação como desenvolvedora Full Stack, conectando Frontend, Backend, dados e regras de negócio.',
+    project_label:'Sistema de gestão · Full Stack', project_name:'Gestão de kits e rotas de exames', project_desc:'Sistema para uma clínica gerenciar produtos e kits de exames, pacientes, estoque, acompanhamento de etapas e distribuição.',
+    project_li1:'Frontend em Angular', project_li2:'Backend em Java + Spring Boot', project_li3:'Banco de dados PostgreSQL', project_li4:'Dashboard com acompanhamento dos produtos por etapa', project_li5:'Controle de estoque e alertas de estoque mínimo', project_li6:'Cadastro e edição de pacientes e produtos', project_li7:'Integração entre camadas e preocupação com LGPD',
+    edu_eyebrow:'05 · Formação', edu_title:'Base acadêmica.', edu1_desc:'Formação registrada no currículo', edu2_title:'MBA em Engenharia de Software', edu2_desc:'Universidade Tecnológica Federal do Paraná', edu3_title:'Bacharelado em Tecnologia da Informação / Sistemas da Informação', edu3_desc:'Universidade Anhembi Morumbi', edu4_title:'Certificação AWS', edu4_desc:'Preparação em andamento para realização da certificação em janeiro de 2027.',
+    contact_eyebrow:'06 · Contato', contact_title:'Vamos construir<br>algo melhor?', contact_text:'Estou aberta a oportunidades em Desenvolvimento Full Stack, Frontend, Backend Java e projetos que envolvam Cloud, IA e LLMs. Minha experiência em QA Automation entra como diferencial para construir software mais confiável.', email_btn:'✉ Enviar e-mail',
+    footer_copy:'© 2026 Karen Torquato', footer_stack:'Full Stack · Frontend · Java · Angular · IA & LLMs',
+    tag_fullstack:'Full Stack', tag_frontend:'Frontend', tag_qa:'QA Automation', tag_prompt:'Prompt Engineering', tag_ai_dev:'AI-Assisted Development', tag_ai_chat:'AI Chat', tag_llms:'LLMs', tag_aws:'AWS',
+    tag_internal:'Sistemas internos', tag_banking_ops:'Operações bancárias', tag_admin:'Áreas administrativas', tag_branch:'Atendimento em agência', tag_products:'Produtos bancários', tag_corporate:'Sistemas corporativos'
+  },
+  en: {
+    nav_about:'About', nav_ai:'AI & LLMs', nav_exp:'Experience', nav_skills:'Skills', nav_projects:'Projects', nav_contact:'Contact', nav_cta:'Let’s talk →', theme_dark:'Dark mode', theme_light:'Light mode',
+    hero_kicker:'Full Stack Developer · Frontend · Java · Angular · AI', hero_title:'I build software with <em>technology</em>.',
+    hero_text:'I’m Karen De Souza Ferreira Torquato, a Full Stack Developer focused on Java, Spring Boot, Angular and TypeScript. I build, evolve and modernize applications, APIs and integrations, using Cloud, Generative AI and LLMs in my daily work.', hero_projects:'View projects ↓',
+    location:'São Paulo, SP · Brazil', hero_card_title:'Full Stack + AI', hero_card_text:'Application, API and integration development, with Cloud and Artificial Intelligence applied to Software Engineering.',
+    metric_tests:'test scenarios', metric_regression:'regression cycle', metric_components:'modernized components', metric_start:'started in tech',
+    about_eyebrow:'01 · About me', about_title:'Code, quality<br>and evolution.', about_intro:'My background combines QA, automation and development, giving me an end-to-end view of software.',
+    about_copy:'<strong>Since 2019</strong>, I have worked in technology and currently focus on Full Stack development with Java, Spring Boot, Angular and TypeScript, building and evolving end-to-end applications.',
+    about_detail:'I work with interfaces, services, business rules, APIs, integrations and databases. I have experience developing and maintaining internal systems for bank employees, both in administrative areas and in branch applications used to serve customers and sell banking products. I also use Generative AI, LLMs and prompt engineering to accelerate development, analysis, refactoring, modernization, documentation and the creation of intelligent solutions.',
+    domain_eyebrow:'Domain experience', domain_title:'Technology applied<br>to banking.', domain_intro:'Experience with systems supporting internal operations as well as customer service and product sales in branches.',
+    domain_copy:'<strong>From back office to branches</strong>, I worked on the development and maintenance of internal systems used by bank employees, including administrative solutions and branch applications for customer service and banking product sales.',
+    ai_eyebrow:'AI experience', ai_title:'AI and LLMs<br>every day.', ai_intro:'I use Artificial Intelligence as a practical part of Software Engineering — from development productivity to building LLM-powered solutions.',
+    ai_copy:'<strong>AI as an engineering tool.</strong> I use tools such as <strong>GitHub Copilot, Devin and Claude</strong> to support daily work, including analysis, development, refactoring, bug fixing, modernization, documentation and test creation.',
+    ai_detail:'I also work on projects hosted on <strong style="color:var(--text)">AWS</strong> and initiatives involving <strong style="color:var(--text)">LLMs (Large Language Models)</strong>, including building AI chat solutions. This experience combines software development, service integration and practical language-model applications to create intelligent solutions.',
+    exp_eyebrow:'02 · Experience', exp_title:'My journey<br>as a developer.', exp_intro:'Experience in Full Stack development, system modernization, APIs, integrations, Cloud and AI, with QA as a technical differentiator.',
+    job1_title:'IT Developer', job1_li1:'Software Engineering focused on Full Stack development, system modernization, integrations and applied AI.', job1_li2:'Created and evolved <span class="highlight">more than 300 test scenarios</span>, reducing the regression cycle from 2–3 days to approximately <span class="highlight">2 hours</span>.', job1_li3:'Modernization and maintenance of applications, updating approximately <span class="highlight">30 components per month</span>.', job1_li4:'Development of components, features, interfaces, APIs and integrations across Frontend, Backend and databases.', job1_li5:'Java, Spring Boot, Angular, TypeScript, JavaScript, REST APIs, SQL, PostgreSQL, Selenium, Cucumber, Appium, Git, Jenkins, GitHub Actions, CI/CD, AWS and Azure.',
+    job2_title:'Systems Analyst / Mid-level QA', job2_li1:'QA and automation for Web and Mobile applications.', job2_li2:'Automation with Java, Selenium and Cucumber, plus Mobile automation with Appium.', job2_li3:'Functional, regression, BDD and TDD testing, as well as defect investigation with development and business teams.',
+    job3_title:'Systems Analyst / Junior QA', job3_li1:'Manual testing, scenario planning, requirements validation, acceptance and UAT.', job3_li2:'Organization of evidence and results, supporting delivery traceability.',
+    job4_title:'Trainee', job4_li1:'Software quality for banking systems supporting self-service channels.', job4_li2:'Functional testing and requirement-based scenarios, tracked through HP ALM.',
+    skills_eyebrow:'03 · Skills', skills_title:'Technologies I<br>master and use.', skills_intro:'A stack focused on Frontend and Full Stack development, integration, continuous delivery and modern application development.',
+    tech_frontend:'Frontend', tech_web:'Web', tech_backend:'Backend', tech_db:'Databases', tech_cicd:'CI/CD', tech_version:'Version Control', tech_test:'Test Automation',
+    project_eyebrow:'04 · Featured project', project_title:'Building end-to-end<br>solutions.', project_intro:'A project that represents my Full Stack work, connecting Frontend, Backend, data and business rules.',
+    project_label:'Management system · Full Stack', project_name:'Exam kit and route management', project_desc:'System for a clinic to manage exam products and kits, patients, inventory, workflow stages and distribution.',
+    project_li1:'Angular Frontend', project_li2:'Java + Spring Boot Backend', project_li3:'PostgreSQL database', project_li4:'Dashboard tracking products by stage', project_li5:'Inventory control and low-stock alerts', project_li6:'Patient and product registration and editing', project_li7:'Layer integration with LGPD considerations',
+    edu_eyebrow:'05 · Education', edu_title:'Academic foundation.', edu1_desc:'Education listed on my résumé', edu2_title:'MBA in Software Engineering', edu2_desc:'Federal University of Technology – Paraná', edu3_title:'Bachelor’s Degree in Information Technology / Information Systems', edu3_desc:'Anhembi Morumbi University', edu4_title:'AWS Certification', edu4_desc:'Currently preparing to take the certification in January 2027.',
+    contact_eyebrow:'06 · Contact', contact_title:'Let’s build<br>something better.', contact_text:'I’m open to opportunities in Full Stack Development, Frontend, Java Backend and projects involving Cloud, AI and LLMs. My QA Automation background is an additional advantage for building more reliable software.', email_btn:'✉ Send email',
+    footer_copy:'© 2026 Karen Torquato', footer_stack:'Full Stack · Frontend · Java · Angular · AI & LLMs',
+    tag_fullstack:'Full Stack', tag_frontend:'Frontend', tag_qa:'QA Automation', tag_prompt:'Prompt Engineering', tag_ai_dev:'AI-Assisted Development', tag_ai_chat:'AI Chat', tag_llms:'LLMs', tag_aws:'AWS',
+    tag_internal:'Internal systems', tag_banking_ops:'Banking operations', tag_admin:'Administrative areas', tag_branch:'Branch customer service', tag_products:'Banking products', tag_corporate:'Corporate systems'
+  },
+  es: {
+    nav_about:'Sobre mí', nav_ai:'IA y LLMs', nav_exp:'Experiencia', nav_skills:'Skills', nav_projects:'Proyectos', nav_contact:'Contacto', nav_cta:'Hablemos →', theme_dark:'Modo oscuro', theme_light:'Modo claro',
+    hero_kicker:'Full Stack Developer · Frontend · Java · Angular · IA', hero_title:'Construyo software con <em>tecnología</em>.',
+    hero_text:'Soy Karen De Souza Ferreira Torquato, desarrolladora Full Stack enfocada en Java, Spring Boot, Angular y TypeScript. Trabajo en la construcción, evolución y modernización de aplicaciones, APIs e integraciones, utilizando Cloud, IA generativa y LLMs en el día a día.', hero_projects:'Ver proyectos ↓',
+    location:'São Paulo, SP · Brasil', hero_card_title:'Full Stack + IA', hero_card_text:'Desarrollo de aplicaciones, APIs e integraciones, con Cloud e Inteligencia Artificial aplicada a la Ingeniería de Software.',
+    metric_tests:'escenarios de pruebas', metric_regression:'ciclo de regresión', metric_components:'componentes modernizados', metric_start:'inicio en tecnología',
+    about_eyebrow:'01 · Sobre mí', about_title:'Código, calidad<br>y evolución.', about_intro:'Mi trayectoria combina QA, automatización y desarrollo para tener una visión integral del software.',
+    about_copy:'<strong>Desde 2019</strong>, trabajo en tecnología y actualmente mi enfoque profesional está en el desarrollo Full Stack con Java, Spring Boot, Angular y TypeScript, construyendo y evolucionando aplicaciones de punta a punta.',
+    about_detail:'Trabajo con interfaces, servicios, reglas de negocio, APIs, integraciones y bases de datos. Tengo experiencia en el desarrollo y mantenimiento de sistemas internos para empleados de bancos, tanto en áreas administrativas como en aplicaciones utilizadas en sucursales para atender clientes y comercializar productos bancarios. También utilizo IA generativa, LLMs e ingeniería de prompts para acelerar el desarrollo, análisis, refactorización, modernización, documentación y creación de soluciones inteligentes.',
+    domain_eyebrow:'Experiencia de dominio', domain_title:'Tecnología aplicada<br>al sector bancario.', domain_intro:'Experiencia en sistemas que apoyan tanto la operación interna como la atención al cliente y la venta de productos en sucursales.',
+    domain_copy:'<strong>Del backoffice a la sucursal</strong>, trabajé en el desarrollo y mantenimiento de sistemas internos utilizados por empleados de bancos, incluyendo soluciones administrativas y aplicaciones de sucursal para atención al cliente y venta de productos bancarios.',
+    ai_eyebrow:'Experiencia en IA', ai_title:'IA y LLMs<br>en el día a día.', ai_intro:'Utilizo Inteligencia Artificial como parte práctica de la Ingeniería de Software, desde la productividad en el desarrollo hasta la creación de soluciones con LLMs.',
+    ai_copy:'<strong>IA como herramienta de ingeniería.</strong> Utilizo herramientas como <strong>GitHub Copilot, Devin y Claude</strong> para apoyar actividades diarias, incluyendo análisis, desarrollo, refactorización, corrección y modernización de código, documentación y creación de pruebas.',
+    ai_detail:'También trabajo en proyectos alojados en <strong style="color:var(--text)">AWS</strong> e iniciativas con <strong style="color:var(--text)">LLMs (Large Language Models)</strong>, incluida la construcción de soluciones de chat con IA. La experiencia combina desarrollo de software, integración de servicios y aplicación práctica de modelos de lenguaje para crear soluciones inteligentes.',
+    exp_eyebrow:'02 · Experiencia', exp_title:'Mi trayectoria<br>como desarrolladora.', exp_intro:'Experiencia en desarrollo Full Stack, modernización de sistemas, APIs, integraciones, Cloud e IA, con QA como diferencial técnico.',
+    job1_title:'IT Developer', job1_li1:'Ingeniería de Software enfocada en desarrollo Full Stack, modernización de sistemas, integraciones e IA aplicada.', job1_li2:'Creación y evolución de <span class="highlight">más de 300 escenarios de pruebas</span>, reduciendo el ciclo de regresión de 2–3 días a aproximadamente <span class="highlight">2 horas</span>.', job1_li3:'Modernización y mantenimiento de aplicaciones, con actualización de aproximadamente <span class="highlight">30 componentes por mes</span>.', job1_li4:'Desarrollo de componentes, funcionalidades, interfaces, APIs e integraciones entre Frontend, Backend y bases de datos.', job1_li5:'Java, Spring Boot, Angular, TypeScript, JavaScript, REST APIs, SQL, PostgreSQL, Selenium, Cucumber, Appium, Git, Jenkins, GitHub Actions, CI/CD, AWS y Azure.',
+    job2_title:'Analista de Sistemas / QA Mid-level', job2_li1:'QA y automatización para aplicaciones Web y Mobile.', job2_li2:'Automatización con Java, Selenium y Cucumber, además de automatización Mobile con Appium.', job2_li3:'Pruebas funcionales, de regresión, BDD y TDD, además de investigación de defectos con equipos de desarrollo y negocio.',
+    job3_title:'Analista de Sistemas / QA Junior', job3_li1:'Pruebas manuales, planificación de escenarios, validación de requisitos, aceptación y homologación.', job3_li2:'Organización de evidencias y resultados, apoyando la trazabilidad de las entregas.',
+    job4_title:'Trainee', job4_li1:'Calidad de software para sistemas bancarios destinados a canales de autoservicio.', job4_li2:'Pruebas funcionales y escenarios basados en requisitos, con seguimiento mediante HP ALM.',
+    skills_eyebrow:'03 · Skills', skills_title:'Tecnologías que<br>domino y utilizo.', skills_intro:'Una stack enfocada en desarrollo Frontend y Full Stack, integración, entrega continua y construcción de aplicaciones modernas.',
+    tech_frontend:'Frontend', tech_web:'Web', tech_backend:'Backend', tech_db:'Bases de datos', tech_cicd:'CI/CD', tech_version:'Control de versiones', tech_test:'Automatización de pruebas',
+    project_eyebrow:'04 · Proyecto destacado', project_title:'Construyendo soluciones<br>de punta a punta.', project_intro:'Un proyecto que representa mi trabajo como desarrolladora Full Stack, conectando Frontend, Backend, datos y reglas de negocio.',
+    project_label:'Sistema de gestión · Full Stack', project_name:'Gestión de kits y rutas de exámenes', project_desc:'Sistema para que una clínica gestione productos y kits de exámenes, pacientes, inventario, etapas del proceso y distribución.',
+    project_li1:'Frontend en Angular', project_li2:'Backend en Java + Spring Boot', project_li3:'Base de datos PostgreSQL', project_li4:'Dashboard con seguimiento de productos por etapa', project_li5:'Control de inventario y alertas de stock mínimo', project_li6:'Registro y edición de pacientes y productos', project_li7:'Integración entre capas y consideraciones de LGPD',
+    edu_eyebrow:'05 · Formación', edu_title:'Base académica.', edu1_desc:'Formación registrada en mi currículum', edu2_title:'MBA en Ingeniería de Software', edu2_desc:'Universidad Tecnológica Federal de Paraná', edu3_title:'Licenciatura en Tecnología de la Información / Sistemas de Información', edu3_desc:'Universidad Anhembi Morumbi', edu4_title:'Certificación AWS', edu4_desc:'Preparación en curso para realizar la certificación en enero de 2027.',
+    contact_eyebrow:'06 · Contacto', contact_title:'¿Construimos<br>algo mejor?', contact_text:'Estoy abierta a oportunidades en Desarrollo Full Stack, Frontend, Backend Java y proyectos que involucren Cloud, IA y LLMs. Mi experiencia en QA Automation es un diferencial para construir software más confiable.', email_btn:'✉ Enviar e-mail',
+    footer_copy:'© 2026 Karen Torquato', footer_stack:'Full Stack · Frontend · Java · Angular · IA y LLMs',
+    tag_fullstack:'Full Stack', tag_frontend:'Frontend', tag_qa:'QA Automation', tag_prompt:'Prompt Engineering', tag_ai_dev:'Desarrollo asistido por IA', tag_ai_chat:'AI Chat', tag_llms:'LLMs', tag_aws:'AWS',
+    tag_internal:'Sistemas internos', tag_banking_ops:'Operaciones bancarias', tag_admin:'Áreas administrativas', tag_branch:'Atención en sucursal', tag_products:'Productos bancarios', tag_corporate:'Sistemas corporativos'
+  }
+};
+
+function setLanguage(lang) {
+  const dict = translations[lang] || translations.pt;
+  document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang === 'en' ? 'en' : 'es';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (dict[key] !== undefined) el.innerHTML = dict[key];
+  });
+  document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === lang));
+  document.title = lang === 'en'
+    ? 'Karen De Souza Ferreira Torquato | Full Stack Developer'
+    : lang === 'es'
+      ? 'Karen De Souza Ferreira Torquato | Full Stack Developer'
+      : 'Karen De Souza Ferreira Torquato | Full Stack Developer';
+  const descriptions = {
+    pt: 'Portfólio de Karen De Souza Ferreira Torquato — Desenvolvedora Full Stack e Frontend, Java, Angular, Spring Boot, AWS, IA e LLMs.',
+    en: 'Portfolio of Karen De Souza Ferreira Torquato — Full Stack and Frontend Developer, Java, Angular, Spring Boot, AWS, AI and LLMs.',
+    es: 'Portafolio de Karen De Souza Ferreira Torquato — Desarrolladora Full Stack y Frontend, Java, Angular, Spring Boot, AWS, IA y LLMs.'
+  };
+  const metaDescription = document.querySelector('meta[name="description"]');
+  if (metaDescription) metaDescription.setAttribute('content', descriptions[lang]);
+  localStorage.setItem('portfolio-language', lang);
+  updateThemeButton(lang);
+}
+
+function updateThemeButton(lang) {
+  const isLight = document.body.classList.contains('light-theme');
+  const icon = document.getElementById('theme-icon');
+  const label = document.querySelector('#theme-toggle [data-i18n]');
+  const dict = translations[lang] || translations.pt;
+  if (icon) icon.textContent = isLight ? '☀' : '☾';
+  if (label) label.textContent = isLight ? dict.theme_light : dict.theme_dark;
+  const toggle = document.getElementById('theme-toggle');
+  if (toggle) toggle.setAttribute('aria-label', isLight ? dict.theme_light : dict.theme_dark);
+}
+
+function setTheme(theme) {
+  document.body.classList.toggle('light-theme', theme === 'light');
+  localStorage.setItem('portfolio-theme', theme);
+  const currentLanguage = localStorage.getItem('portfolio-language') || 'pt';
+  updateThemeButton(currentLanguage);
+}
+
+document.getElementById('theme-toggle').addEventListener('click', () => {
+  const nextTheme = document.body.classList.contains('light-theme') ? 'dark' : 'light';
+  setTheme(nextTheme);
+});
+
+document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.lang)));
+const savedLanguage = localStorage.getItem('portfolio-language') || 'pt';
+setLanguage(savedLanguage);
+setTheme(localStorage.getItem('portfolio-theme') || 'dark');
+</script>
+</body>
+</html>
