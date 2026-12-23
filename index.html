@@ -102,6 +102,9 @@ h2.section-title{font-size:clamp(2rem,5vw,3.6rem);letter-spacing:-.055em;line-he
 .job h3{font-size:1.35rem;margin-bottom:8px}
 .job ul{margin:15px 0 0 20px;color:var(--muted)}
 .job li{margin:8px 0}
+.job-role + .job-role{border-top:1px solid var(--line);margin-top:22px;padding-top:22px}
+.job-role-date{display:block;color:var(--accent);font-size:.82rem;font-weight:700;margin-top:-3px}
+.job-role ul{margin-top:10px}
 .highlight{color:var(--accent);font-weight:750}
 .tech-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .tech{
@@ -342,24 +345,25 @@ footer{padding:35px 0 50px;color:var(--muted);font-size:.82rem;display:flex;just
       </div>
     </article>
     <article class="job reveal">
-      <div class="job-meta"><strong>BRQ Digital Solutions</strong>Nov/2020 — Jan/2023</div>
-      <div>
-        <h3 data-i18n="job2_title">Analista de Sistemas / QA Pleno</h3>
-        <ul>
-          <li data-i18n="job2_li1">QA e automação para aplicações Web e Mobile.</li>
-          <li data-i18n="job2_li2">Automação com Java, Selenium e Cucumber e automação Mobile com Appium.</li>
-          <li data-i18n="job2_li3">Testes funcionais, regressivos, BDD e TDD, além de investigação de defeitos com times de desenvolvimento e negócio.</li>
-        </ul>
-      </div>
-    </article>
-    <article class="job reveal">
-      <div class="job-meta"><strong>BRQ Digital Solutions</strong>Nov/2019 — Nov/2020</div>
-      <div>
-        <h3 data-i18n="job3_title">Analista de Sistemas / QA Junior</h3>
-        <ul>
-          <li data-i18n="job3_li1">Testes manuais, planejamento de cenários, validação de requisitos, aceitação e homologação.</li>
-          <li data-i18n="job3_li2">Organização de evidências e resultados, apoiando a rastreabilidade das entregas.</li>
-        </ul>
+      <div class="job-meta"><strong>BRQ Digital Solutions</strong>Nov/2019 — Jan/2023</div>
+      <div class="job-roles">
+        <div class="job-role">
+          <h3 data-i18n="job2_title">Analista de Sistemas / QA Pleno</h3>
+          <span class="job-role-date">Nov/2020 — Jan/2023</span>
+          <ul>
+            <li data-i18n="job2_li1">QA e automação para aplicações Web e Mobile.</li>
+            <li data-i18n="job2_li2">Automação com Java, Selenium e Cucumber e automação Mobile com Appium.</li>
+            <li data-i18n="job2_li3">Testes funcionais, regressivos, BDD e TDD, além de investigação de defeitos com times de desenvolvimento e negócio.</li>
+          </ul>
+        </div>
+        <div class="job-role">
+          <h3 data-i18n="job3_title">Analista de Sistemas / QA Junior</h3>
+          <span class="job-role-date">Nov/2019 — Nov/2020</span>
+          <ul>
+            <li data-i18n="job3_li1">Testes manuais, planejamento de cenários, validação de requisitos, aceitação e homologação.</li>
+            <li data-i18n="job3_li2">Organização de evidências e resultados, apoiando a rastreabilidade das entregas.</li>
+          </ul>
+        </div>
       </div>
     </article>
     <article class="job reveal">
