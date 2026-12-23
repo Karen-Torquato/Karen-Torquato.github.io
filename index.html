@@ -55,9 +55,7 @@ body.light-theme .hero-card,body.light-theme .tech,body.light-theme .job,body.li
 body.light-theme .metric{background:rgba(16,32,43,.035)}
 body.light-theme .project{background:var(--panel)}
 body.light-theme .project-visual{background:linear-gradient(135deg,rgba(8,127,99,.10),transparent 55%),linear-gradient(45deg,rgba(23,105,170,.08),transparent 55%),#eef4f7}
-body.light-theme .mock{background:#ffffff;border-color:rgba(16,32,43,.13);box-shadow:0 25px 60px rgba(16,32,43,.12)}
-body.light-theme .mock-side,body.light-theme .mock-card{border-color:rgba(16,32,43,.10)}
-body.light-theme .mock-top i{background:#9aa8b2}
+body.light-theme .project-image{border-color:rgba(16,32,43,.13);box-shadow:0 25px 60px rgba(16,32,43,.12)}
 body.light-theme .contact{background:linear-gradient(135deg,rgba(8,127,99,.08),rgba(23,105,170,.05))}
 .btn{
   display:inline-flex;align-items:center;gap:9px;padding:12px 18px;border-radius:999px;
@@ -122,19 +120,14 @@ h2.section-title{font-size:clamp(2rem,5vw,3.6rem);letter-spacing:-.055em;line-he
     linear-gradient(135deg,rgba(99,230,190,.12),transparent 55%),
     linear-gradient(45deg,rgba(105,183,255,.10),transparent 55%),#09151f
 }
-.mock{
-  width:100%;max-width:470px;border:1px solid rgba(255,255,255,.12);border-radius:20px;
-  background:#0c1720;padding:16px;box-shadow:0 25px 60px rgba(0,0,0,.35)
+.project-image{
+  display:block;width:100%;height:auto;max-width:600px;border:1px solid rgba(255,255,255,.14);
+  border-radius:18px;box-shadow:0 25px 60px rgba(0,0,0,.35)
 }
-.mock-top{display:flex;gap:6px;margin-bottom:16px}
-.mock-top i{width:7px;height:7px;border-radius:50%;background:#6b7b88}
-.mock-main{display:grid;grid-template-columns:80px 1fr;gap:10px}
-.mock-side,.mock-card{border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px}
-.mock-side{height:220px}.mock-card{height:92px;margin-bottom:10px}
 .project-content{padding:42px}
 .project-content h3{font-size:2rem;letter-spacing:-.04em;margin:10px 0}
 .project-content p{color:var(--muted)}
-.project-list{margin:22px 0 0 18px;color:var(--muted)}
+.project-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .education{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .edu{padding:26px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.025)}
 .edu .date{color:var(--accent);font-size:.78rem;font-weight:750}
@@ -175,6 +168,7 @@ footer{padding:35px 0 50px;color:var(--muted);font-size:.82rem;display:flex;just
   .section-head{display:block}.section-head p{margin-top:15px}
   .tech-grid{grid-template-columns:1fr 1fr}
   .project-content{padding:28px}
+  .project-actions .btn{justify-content:center;width:100%}
   footer{display:block}.footer-right{margin-top:10px}
 }
 </style>
@@ -409,33 +403,21 @@ footer{padding:35px 0 50px;color:var(--muted);font-size:.82rem;display:flex;just
   </div>
   <article class="project reveal">
     <div class="project-visual">
-      <div class="mock">
-        <div class="mock-top"><i></i><i></i><i></i></div>
-        <div class="mock-main">
-          <div class="mock-side"></div>
-          <div><div class="mock-card"></div><div class="mock-card"></div></div>
-        </div>
-      </div>
+      <img class="project-image" src="assets/images/fluxo-amostras-dashboard.jpeg" alt="Dashboard do Fluxo Amostras com cartões de estoque e etapas de distribuição de kits de exames." loading="lazy" decoding="async">
     </div>
     <div class="project-content">
-      <div class="eyebrow" data-i18n="project_label">Sistema de gestão · Full Stack</div>
-      <h3 data-i18n="project_name">Gestão de kits e rotas de exames</h3>
+      <div class="eyebrow" data-i18n="project_label">Gestão de amostras e kits de exames</div>
+      <h3 data-i18n="project_name">Fluxo Amostras — Gestão de kits e rotas de exames.</h3>
       <p data-i18n="project_desc">
-        Sistema para uma clínica gerenciar produtos e kits de exames, pacientes, estoque,
-        acompanhamento de etapas e distribuição.
+        Sistema desenvolvido para gerenciamento de pacientes, produtos, estoque e acompanhamento das etapas de distribuição de kits de exames.
       </p>
-      <ul class="project-list">
-        <li data-i18n="project_li1">Frontend em Angular</li>
-        <li data-i18n="project_li2">Backend em Java + Spring Boot</li>
-        <li data-i18n="project_li3">Banco de dados PostgreSQL</li>
-        <li data-i18n="project_li4">Dashboard com acompanhamento dos produtos por etapa</li>
-        <li data-i18n="project_li5">Controle de estoque e alertas de estoque mínimo</li>
-        <li data-i18n="project_li6">Cadastro e edição de pacientes e produtos</li>
-        <li data-i18n="project_li7">Integração entre camadas e preocupação com LGPD</li>
-      </ul>
       <div class="tags">
-        <span class="tag">Angular</span><span class="tag">Spring Boot</span>
-        <span class="tag">Java</span><span class="tag">PostgreSQL</span><span class="tag">REST</span>
+        <span class="tag">Angular</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span>
+        <span class="tag">Node.js</span><span class="tag">REST API</span><span class="tag">HTML</span><span class="tag">CSS</span>
+      </div>
+      <div class="project-actions">
+        <a class="btn btn-primary" href="https://gestao-de-amostras.onrender.com/" target="_blank" rel="noopener noreferrer" data-i18n="project_demo">Acessar demonstração ↗</a>
+        <a class="btn" href="https://github.com/Karen-Torquato/gestao-de-amostras" target="_blank" rel="noopener noreferrer" data-i18n="project_source">Ver código-fonte ↗</a>
       </div>
     </div>
   </article>
@@ -513,8 +495,7 @@ const translations = {
     skills_eyebrow:'03 · Skills', skills_title:'Tecnologias que<br>domino e utilizo.', skills_intro:'Uma stack focada em desenvolvimento Frontend e Full Stack, integração, entrega contínua e construção de aplicações modernas.',
     tech_frontend:'Frontend', tech_web:'Web', tech_backend:'Backend', tech_db:'Databases', tech_cicd:'CI/CD', tech_version:'Version Control', tech_test:'Test Automation',
     project_eyebrow:'04 · Projeto em destaque', project_title:'Construindo soluções<br>de ponta a ponta.', project_intro:'Um projeto que representa bem minha atuação como desenvolvedora Full Stack, conectando Frontend, Backend, dados e regras de negócio.',
-    project_label:'Sistema de gestão · Full Stack', project_name:'Gestão de kits e rotas de exames', project_desc:'Sistema para uma clínica gerenciar produtos e kits de exames, pacientes, estoque, acompanhamento de etapas e distribuição.',
-    project_li1:'Frontend em Angular', project_li2:'Backend em Java + Spring Boot', project_li3:'Banco de dados PostgreSQL', project_li4:'Dashboard com acompanhamento dos produtos por etapa', project_li5:'Controle de estoque e alertas de estoque mínimo', project_li6:'Cadastro e edição de pacientes e produtos', project_li7:'Integração entre camadas e preocupação com LGPD',
+    project_label:'Gestão de amostras e kits de exames', project_name:'Fluxo Amostras — Gestão de kits e rotas de exames.', project_desc:'Sistema desenvolvido para gerenciamento de pacientes, produtos, estoque e acompanhamento das etapas de distribuição de kits de exames.', project_demo:'Acessar demonstração ↗', project_source:'Ver código-fonte ↗',
     edu_eyebrow:'05 · Formação', edu_title:'Base acadêmica.', edu1_desc:'Formação registrada no currículo', edu2_title:'MBA em Engenharia de Software', edu2_desc:'Universidade Tecnológica Federal do Paraná', edu3_title:'Bacharelado em Tecnologia da Informação / Sistemas da Informação', edu3_desc:'Universidade Anhembi Morumbi', edu4_title:'Certificação AWS', edu4_desc:'Preparação em andamento para realização da certificação em janeiro de 2027.',
     contact_eyebrow:'06 · Contato', contact_title:'Vamos construir<br>algo melhor?', contact_text:'Estou aberta a oportunidades em Desenvolvimento Full Stack, Frontend, Backend Java e projetos que envolvam Cloud, IA e LLMs. Minha experiência em QA Automation entra como diferencial para construir software mais confiável.', email_btn:'✉ Enviar e-mail',
     footer_copy:'© 2026 Karen Torquato', footer_stack:'Full Stack · Frontend · Java · Angular · IA & LLMs',
@@ -543,8 +524,7 @@ const translations = {
     skills_eyebrow:'03 · Skills', skills_title:'Technologies I<br>master and use.', skills_intro:'A stack focused on Frontend and Full Stack development, integration, continuous delivery and modern application development.',
     tech_frontend:'Frontend', tech_web:'Web', tech_backend:'Backend', tech_db:'Databases', tech_cicd:'CI/CD', tech_version:'Version Control', tech_test:'Test Automation',
     project_eyebrow:'04 · Featured project', project_title:'Building end-to-end<br>solutions.', project_intro:'A project that represents my Full Stack work, connecting Frontend, Backend, data and business rules.',
-    project_label:'Management system · Full Stack', project_name:'Exam kit and route management', project_desc:'System for a clinic to manage exam products and kits, patients, inventory, workflow stages and distribution.',
-    project_li1:'Angular Frontend', project_li2:'Java + Spring Boot Backend', project_li3:'PostgreSQL database', project_li4:'Dashboard tracking products by stage', project_li5:'Inventory control and low-stock alerts', project_li6:'Patient and product registration and editing', project_li7:'Layer integration with LGPD considerations',
+    project_label:'Sample and exam kit management', project_name:'Fluxo Amostras — Exam kit and route management.', project_desc:'System developed to manage patients, products and inventory, and track the distribution stages of exam kits.', project_demo:'Open live demo ↗', project_source:'View source code ↗',
     edu_eyebrow:'05 · Education', edu_title:'Academic foundation.', edu1_desc:'Education listed on my résumé', edu2_title:'MBA in Software Engineering', edu2_desc:'Federal University of Technology – Paraná', edu3_title:'Bachelor’s Degree in Information Technology / Information Systems', edu3_desc:'Anhembi Morumbi University', edu4_title:'AWS Certification', edu4_desc:'Currently preparing to take the certification in January 2027.',
     contact_eyebrow:'06 · Contact', contact_title:'Let’s build<br>something better.', contact_text:'I’m open to opportunities in Full Stack Development, Frontend, Java Backend and projects involving Cloud, AI and LLMs. My QA Automation background is an additional advantage for building more reliable software.', email_btn:'✉ Send email',
     footer_copy:'© 2026 Karen Torquato', footer_stack:'Full Stack · Frontend · Java · Angular · AI & LLMs',
@@ -573,8 +553,7 @@ const translations = {
     skills_eyebrow:'03 · Skills', skills_title:'Tecnologías que<br>domino y utilizo.', skills_intro:'Una stack enfocada en desarrollo Frontend y Full Stack, integración, entrega continua y construcción de aplicaciones modernas.',
     tech_frontend:'Frontend', tech_web:'Web', tech_backend:'Backend', tech_db:'Bases de datos', tech_cicd:'CI/CD', tech_version:'Control de versiones', tech_test:'Automatización de pruebas',
     project_eyebrow:'04 · Proyecto destacado', project_title:'Construyendo soluciones<br>de punta a punta.', project_intro:'Un proyecto que representa mi trabajo como desarrolladora Full Stack, conectando Frontend, Backend, datos y reglas de negocio.',
-    project_label:'Sistema de gestión · Full Stack', project_name:'Gestión de kits y rutas de exámenes', project_desc:'Sistema para que una clínica gestione productos y kits de exámenes, pacientes, inventario, etapas del proceso y distribución.',
-    project_li1:'Frontend en Angular', project_li2:'Backend en Java + Spring Boot', project_li3:'Base de datos PostgreSQL', project_li4:'Dashboard con seguimiento de productos por etapa', project_li5:'Control de inventario y alertas de stock mínimo', project_li6:'Registro y edición de pacientes y productos', project_li7:'Integración entre capas y consideraciones de LGPD',
+    project_label:'Gestión de muestras y kits de exámenes', project_name:'Fluxo Amostras — Gestión de kits y rutas de exámenes.', project_desc:'Sistema desarrollado para gestionar pacientes, productos y existencias, y seguir las etapas de distribución de kits de exámenes.', project_demo:'Acceder a la demostración ↗', project_source:'Ver código fuente ↗',
     edu_eyebrow:'05 · Formación', edu_title:'Base académica.', edu1_desc:'Formación registrada en mi currículum', edu2_title:'MBA en Ingeniería de Software', edu2_desc:'Universidad Tecnológica Federal de Paraná', edu3_title:'Licenciatura en Tecnología de la Información / Sistemas de Información', edu3_desc:'Universidad Anhembi Morumbi', edu4_title:'Certificación AWS', edu4_desc:'Preparación en curso para realizar la certificación en enero de 2027.',
     contact_eyebrow:'06 · Contacto', contact_title:'¿Construimos<br>algo mejor?', contact_text:'Estoy abierta a oportunidades en Desarrollo Full Stack, Frontend, Backend Java y proyectos que involucren Cloud, IA y LLMs. Mi experiencia en QA Automation es un diferencial para construir software más confiable.', email_btn:'✉ Enviar e-mail',
     footer_copy:'© 2026 Karen Torquato', footer_stack:'Full Stack · Frontend · Java · Angular · IA y LLMs',
